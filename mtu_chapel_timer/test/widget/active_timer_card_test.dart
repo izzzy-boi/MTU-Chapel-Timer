@@ -155,10 +155,10 @@ void main() {
       controller.timerEngine.completeNow();
       await tester.pumpAndSettle();
 
-      // Verify TIME IS UP badge and RESTART button are displayed
+      // Verify TIME IS UP replaces 00:00:00 and RESTART button is displayed
       expect(find.text('TIME IS UP'), findsOneWidget);
       expect(find.text('RESTART'), findsOneWidget);
-      expect(find.text('00:00:00'), findsOneWidget);
+      expect(find.text('00:00:00'), findsNothing);
 
       // Move to next event: TIME IS UP should clear and next event duration should load
       controller.nextEvent();

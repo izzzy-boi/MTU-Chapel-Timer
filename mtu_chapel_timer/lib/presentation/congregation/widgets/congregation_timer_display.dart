@@ -41,23 +41,24 @@ class CongregationTimerDisplay extends StatelessWidget {
 
         const SizedBox(height: 24),
 
-        // Extremely Large Countdown
+        // Extremely Large Countdown or Big Bold TIME IS UP
         FittedBox(
           fit: BoxFit.scaleDown,
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 32.0),
             child: Text(
-              snapshot.formattedRemaining,
+              snapshot.isCompleted ? 'TIME IS UP' : snapshot.formattedRemaining,
               style: TextStyle(
-                fontFamily: 'Courier', // Monospace for solid zero-jitter width
+                fontFamily: snapshot.isCompleted ? null : 'Courier', // Clean modern font for words, monospace for digits
                 fontSize: 160,
-                fontWeight: FontWeight.bold,
-                letterSpacing: 4.0,
+                fontWeight: FontWeight.w900,
+                letterSpacing: snapshot.isCompleted ? 6.0 : 4.0,
                 color: color,
                 shadows: [
                   Shadow(
-                    color: Colors.black.withValues(alpha: 0.4),
-                    blurRadius: 16,
+                    color: (snapshot.isCompleted ? AppColors.critical : Colors.black)
+                        .withValues(alpha: 0.5),
+                    blurRadius: snapshot.isCompleted ? 24 : 16,
                     offset: const Offset(0, 4),
                   ),
                 ],
@@ -68,7 +69,7 @@ class CongregationTimerDisplay extends StatelessWidget {
 
         const SizedBox(height: 16),
 
-        // Status Badge (PAUSED / TIME UP)
+        // Status Badge (PAUSED / Balanced Spacer)
         if (snapshot.timerState.isPaused && config.showPausedIndicator)
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
@@ -89,38 +90,6 @@ class CongregationTimerDisplay extends StatelessWidget {
                     fontWeight: FontWeight.bold,
                     letterSpacing: 1.5,
                     color: AppColors.warning,
-                  ),
-                ),
-              ],
-            ),
-          )
-        else if (snapshot.isCompleted)
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 10),
-            decoration: BoxDecoration(
-              color: AppColors.critical.withValues(alpha: 0.3),
-              borderRadius: BorderRadius.circular(30),
-              border: Border.all(color: AppColors.critical, width: 3),
-              boxShadow: [
-                BoxShadow(
-                  color: AppColors.critical.withValues(alpha: 0.5),
-                  blurRadius: 18,
-                  spreadRadius: 2,
-                ),
-              ],
-            ),
-            child: const Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(Icons.timer_off_rounded, color: AppColors.critical, size: 32),
-                SizedBox(width: 12),
-                Text(
-                  'TIME IS UP',
-                  style: TextStyle(
-                    fontSize: 28,
-                    fontWeight: FontWeight.w900,
-                    letterSpacing: 2.5,
-                    color: AppColors.critical,
                   ),
                 ),
               ],

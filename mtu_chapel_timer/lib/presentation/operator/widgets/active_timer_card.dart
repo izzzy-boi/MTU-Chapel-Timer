@@ -108,48 +108,20 @@ class ActiveTimerCard extends StatelessWidget {
 
           const SizedBox(height: 4),
 
-          // Large Timer Counter
+          // Large Timer Counter or Big Bold TIME IS UP
           FittedBox(
             fit: BoxFit.scaleDown,
             child: Text(
-              snapshot.formattedRemaining,
+              snapshot.isCompleted ? 'TIME IS UP' : snapshot.formattedRemaining,
               style: TextStyle(
-                fontFamily: 'Courier',
+                fontFamily: snapshot.isCompleted ? null : 'Courier',
                 fontSize: 52,
-                fontWeight: FontWeight.bold,
-                letterSpacing: 2.0,
+                fontWeight: FontWeight.w900,
+                letterSpacing: snapshot.isCompleted ? 3.0 : 2.0,
                 color: timerColor,
               ),
             ),
           ),
-
-          if (snapshot.isCompleted) ...[
-            const SizedBox(height: 4),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-              decoration: BoxDecoration(
-                color: AppColors.critical.withValues(alpha: 0.25),
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: AppColors.critical, width: 2),
-              ),
-              child: const Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(Icons.timer_off_rounded, color: AppColors.critical, size: 18),
-                  SizedBox(width: 6),
-                  Text(
-                    'TIME IS UP',
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w900,
-                      letterSpacing: 2.0,
-                      color: AppColors.critical,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
 
           const SizedBox(height: 4),
 

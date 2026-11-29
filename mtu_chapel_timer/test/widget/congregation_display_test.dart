@@ -86,7 +86,7 @@ void main() {
       );
 
       expect(find.text('TIME IS UP'), findsOneWidget);
-      expect(find.text('00:00:00'), findsOneWidget);
+      expect(find.text('00:00:00'), findsNothing);
     });
   });
 }
