@@ -191,6 +191,11 @@ class TimerEngine {
   /// Convenience helper to add extra minutes to the current session
   void addMinutes(int minutes) => addSeconds(minutes * 60);
 
+  /// Completes the countdown immediately
+  void completeNow() {
+    _complete();
+  }
+
   /// Internal handler when countdown reaches zero
   void _complete() {
     _stopTicker();

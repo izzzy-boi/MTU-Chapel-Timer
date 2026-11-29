@@ -21,6 +21,7 @@ class TimerController extends ChangeNotifier {
 
   DisplayConfig _displayConfig = const DisplayConfig();
   bool _isAutoProgressionEnabled = false;
+  String? _lastLoadedEventId;
 
   TimerController({
     required this.timerEngine,
@@ -50,6 +51,7 @@ class TimerController extends ChangeNotifier {
     timerEngine.addCompletedListener(() async {
       programmeController.markCurrentCompleted();
       await audioService.playCompletionAlert();
+      _syncToDisplay();
 
       if (_isAutoProgressionEnabled) {
         nextEvent(autoStartNext: true);
@@ -77,15 +79,27 @@ class TimerController extends ChangeNotifier {
   }
 
   void _onProgrammeChanged() {
-    // If timer is idle or completed, refresh with current active event
-    if (timerEngine.state == TimerState.idle ||
-        timerEngine.state == TimerState.completed) {
+    final currentActive = programmeController.activeEvent;
+    final currentActiveId = currentActive?.id;
+
+    // If the active event ID changed (e.g. operator selected another event, or next/prev was called):
+    if (currentActiveId != _lastLoadedEventId) {
+      _loadCurrentEventIntoTimer();
+      return;
+    }
+
+    // If the active event is still the same:
+    // Only refresh if the timer is in the idle state (e.g. duration was edited in the dialog).
+    // If the timer is completed, running, or paused, preserve that state until the operator
+    // explicitly advances to the next event or resets it.
+    if (timerEngine.state == TimerState.idle) {
       _loadCurrentEventIntoTimer();
     }
   }
 
   void _loadCurrentEventIntoTimer() {
     final active = programmeController.activeEvent;
+    _lastLoadedEventId = active?.id;
     if (active != null) {
       timerEngine.loadEvent(
         title: active.title,
@@ -293,6 +307,12 @@ class TimerController extends ChangeNotifier {
   /// Toggles display fullscreen
   Future<void> toggleDisplayFullscreen() async {
     await windowManagerService.toggleFullscreen();
+    notifyListeners();
+  }
+
+  /// Sets display fullscreen explicitly
+  Future<void> setDisplayFullscreen(bool fullscreen) async {
+    await windowManagerService.setFullscreen(fullscreen);
     notifyListeners();
   }
 

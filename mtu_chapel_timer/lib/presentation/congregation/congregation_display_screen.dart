@@ -31,25 +31,27 @@ class _CongregationDisplayScreenState extends State<CongregationDisplayScreen> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      _focusNode.requestFocus();
-    });
+    HardwareKeyboard.instance.addHandler(_handleKeyEvent);
   }
 
   @override
   void dispose() {
+    HardwareKeyboard.instance.removeHandler(_handleKeyEvent);
     _focusNode.dispose();
     super.dispose();
   }
 
-  void _handleKeyEvent(KeyEvent event) {
+  bool _handleKeyEvent(KeyEvent event) {
     if (event is KeyDownEvent) {
       if (event.logicalKey == LogicalKeyboardKey.f11) {
         _toggleFullscreen();
+        return true;
       } else if (event.logicalKey == LogicalKeyboardKey.escape && _isFullscreen) {
         _setFullscreen(false);
+        return true;
       }
     }
+    return false;
   }
 
   Future<void> _toggleFullscreen() async {

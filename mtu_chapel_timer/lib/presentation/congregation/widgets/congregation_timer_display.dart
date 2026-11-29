@@ -96,23 +96,30 @@ class CongregationTimerDisplay extends StatelessWidget {
           )
         else if (snapshot.isCompleted)
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+            padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 10),
             decoration: BoxDecoration(
-              color: AppColors.critical.withValues(alpha: 0.25),
+              color: AppColors.critical.withValues(alpha: 0.3),
               borderRadius: BorderRadius.circular(30),
-              border: Border.all(color: AppColors.critical, width: 2),
+              border: Border.all(color: AppColors.critical, width: 3),
+              boxShadow: [
+                BoxShadow(
+                  color: AppColors.critical.withValues(alpha: 0.5),
+                  blurRadius: 18,
+                  spreadRadius: 2,
+                ),
+              ],
             ),
             child: const Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(Icons.timer_off_outlined, color: AppColors.critical, size: 28),
-                SizedBox(width: 8),
+                Icon(Icons.timer_off_rounded, color: AppColors.critical, size: 32),
+                SizedBox(width: 12),
                 Text(
-                  'TIME EXPIRED',
+                  'TIME IS UP',
                   style: TextStyle(
-                    fontSize: 22,
-                    fontWeight: FontWeight.bold,
-                    letterSpacing: 1.5,
+                    fontSize: 28,
+                    fontWeight: FontWeight.w900,
+                    letterSpacing: 2.5,
                     color: AppColors.critical,
                   ),
                 ),

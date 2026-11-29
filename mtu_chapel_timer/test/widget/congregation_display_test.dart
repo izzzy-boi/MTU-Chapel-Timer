@@ -66,7 +66,7 @@ void main() {
       expect(find.text('PAUSED'), findsOneWidget);
     });
 
-    testWidgets('Displays TIME EXPIRED badge when timer reaches completion', (tester) async {
+    testWidgets('Displays TIME IS UP badge when timer reaches completion', (tester) async {
       const snapshot = TimerSnapshot(
         eventTitle: 'Announcements',
         remainingSeconds: 0,
@@ -85,7 +85,7 @@ void main() {
         ),
       );
 
-      expect(find.text('TIME EXPIRED'), findsOneWidget);
+      expect(find.text('TIME IS UP'), findsOneWidget);
       expect(find.text('00:00:00'), findsOneWidget);
     });
   });

@@ -147,6 +147,23 @@ class WindowManagerService extends ChangeNotifier {
     }
   }
 
+  /// Sets fullscreen on the congregation display window explicitly
+  Future<void> setFullscreen(bool fullscreen) async {
+    if (!_isDisplayOpen) return;
+    if (_isFullscreen == fullscreen) return;
+
+    try {
+      _isFullscreen = fullscreen;
+      await _channel.invokeMethod(
+        AppConstants.methodSetFullscreen,
+        _isFullscreen,
+      );
+      notifyListeners();
+    } catch (e) {
+      debugPrint('WindowManagerService: Set fullscreen failed: $e');
+    }
+  }
+
   /// Closes the congregation display window
   Future<void> closeCongregationDisplay() async {
     if (!_isDisplayOpen) return;

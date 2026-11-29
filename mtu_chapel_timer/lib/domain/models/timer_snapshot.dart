@@ -42,8 +42,12 @@ class TimerSnapshot {
   bool get isCritical =>
       remainingSeconds > 0 && remainingSeconds <= criticalThresholdSeconds;
 
-  /// True if countdown reached zero
-  bool get isCompleted => remainingSeconds <= 0 || timerState.isCompleted;
+  /// True if countdown reached zero and is completed
+  bool get isCompleted =>
+      timerState.isCompleted ||
+      (remainingSeconds <= 0 &&
+          totalDurationSeconds > 0 &&
+          timerState != TimerState.idle);
 
   /// Initial idle snapshot
   factory TimerSnapshot.initial({String title = 'No Active Event', int duration = 0, String chapelName = 'MTU Chapel'}) {

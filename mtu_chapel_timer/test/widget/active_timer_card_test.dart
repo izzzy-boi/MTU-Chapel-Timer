@@ -134,5 +134,39 @@ void main() {
       controller.pauseTimer();
       await tester.pump();
     });
+
+    testWidgets('Displays TIME IS UP and RESTART button when completed and keeps it until next event', (tester) async {
+      tester.view.physicalSize = const Size(1280, 800);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: ListenableBuilder(
+              listenable: controller,
+              builder: (context, _) => ActiveTimerCard(controller: controller),
+            ),
+          ),
+        ),
+      );
+
+      // Complete active timer
+      controller.timerEngine.completeNow();
+      await tester.pumpAndSettle();
+
+      // Verify TIME IS UP badge and RESTART button are displayed
+      expect(find.text('TIME IS UP'), findsOneWidget);
+      expect(find.text('RESTART'), findsOneWidget);
+      expect(find.text('00:00:00'), findsOneWidget);
+
+      // Move to next event: TIME IS UP should clear and next event duration should load
+      controller.nextEvent();
+      await tester.pumpAndSettle();
+
+      expect(find.text('TIME IS UP'), findsNothing);
+      expect(find.text('Praise and Worship'), findsOneWidget);
+      expect(find.text('START TIMER'), findsOneWidget);
+    });
   });
 }

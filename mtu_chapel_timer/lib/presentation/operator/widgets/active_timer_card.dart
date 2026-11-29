@@ -123,6 +123,34 @@ class ActiveTimerCard extends StatelessWidget {
             ),
           ),
 
+          if (snapshot.isCompleted) ...[
+            const SizedBox(height: 4),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+              decoration: BoxDecoration(
+                color: AppColors.critical.withValues(alpha: 0.25),
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(color: AppColors.critical, width: 2),
+              ),
+              child: const Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(Icons.timer_off_rounded, color: AppColors.critical, size: 18),
+                  SizedBox(width: 6),
+                  Text(
+                    'TIME IS UP',
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w900,
+                      letterSpacing: 2.0,
+                      color: AppColors.critical,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+
           const SizedBox(height: 4),
 
           // Progress Bar
@@ -191,6 +219,24 @@ class ActiveTimerCard extends StatelessWidget {
                     style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
                   ),
                   onPressed: controller.resumeTimer,
+                )
+              else if (state == TimerState.completed)
+                ElevatedButton.icon(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.critical,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 24, vertical: 14),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                  ),
+                  icon: const Icon(Icons.replay_rounded, size: 24),
+                  label: const Text(
+                    'RESTART',
+                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
+                  ),
+                  onPressed: controller.startTimer,
                 )
               else
                 ElevatedButton.icon(
